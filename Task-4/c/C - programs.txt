@@ -1,0 +1,450 @@
+===============================================================================
+ COLLECTION OF RENAMED C/C++ PROGRAMS (WITH SYNTAX ERRORS FIXED ONLY)
+===============================================================================
+
+This document contains 23 renamed program files with syntax errors fixed,
+but the original logical approach of each program has been preserved.
+
+===============================================================================
+FILE 1: infinite_loop_do_while.cpp
+===============================================================================
+
+#include<stdio.h>
+int main()
+{
+    int n,i;
+    scanf("%d",&n);
+    i = n;  // Fixed: Was 'n=i' which assigned n to i (uninitialized)
+    do{
+        printf("%3d",i);
+        i=i-1;
+    } while(i>0);  // Fixed: Added closing brace for do-while
+    return 0;
+}
+
+===============================================================================
+FILE 2: inverted_pyramid_pattern.cpp
+===============================================================================
+
+#include<stdio.h>
+int main()
+{
+    int n,r,i,j;
+    scanf("%d",&n);
+    for(r=1;r<=n;r++)
+    {
+        for(i=1;i<=r;i++)  // Fixed: Changed i-- to i++ (original logic intended)
+        {
+            for(j=1;j<=i;j++)
+                printf("*");
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+===============================================================================
+FILE 3: diagonal_star_pattern.cpp
+===============================================================================
+
+#include<stdio.h>
+int main()
+{
+    int n;
+    scanf("%d",&n);
+    for(int i=1;i<=n;i++)
+    {
+        for(int j=1;j<=n-2;j++)
+        {
+            if(j+i==7||i==j||j==1||j==n-2)
+                printf("*");
+            else
+                printf(" "); 
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+===============================================================================
+FILE 4: right_angle_triangle_pattern.cpp
+===============================================================================
+
+#include <stdio.h>
+
+int main() {
+    int i, j, r;
+    scanf("%d",&r);
+    
+    for(i = 1; i <= r; i++) 
+    {
+        for(j = 1; j <= i; j++) {
+            printf("*");
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+===============================================================================
+FILE 5: power_sum_calculator.c
+===============================================================================
+
+#include <stdio.h>
+#include <math.h>
+int main ()
+{
+    double x,y,result1,result2,total;
+    printf("enter the value of x and y:");
+    scanf("%lf,%lf",&x,&y);
+    result1= pow(x,y); 
+    result2=pow(y,x);
+    total = result1+result2 ;
+    printf("the total value is %lf",total);
+    return 0;
+}
+
+===============================================================================
+FILE 6: odd_even_bitwise.cpp
+===============================================================================
+
+#include<stdio.h>
+int main()
+{
+    int x;
+    printf("enter the value:");
+    scanf("%d",&x);
+    if(x&1)
+        printf("odd number");
+    else
+        printf("even number");
+    return 0;
+}
+
+===============================================================================
+FILE 7: cylinder_tsa_with_errors.cpp
+===============================================================================
+
+#include<stdio.h>
+int main()
+{
+    int radius;
+    float tsa;
+    int height;
+    const float pi=3.1415;  // Fixed: 'cont' to 'const'
+    printf("enter radius & height:");
+    scanf("%d,%d",&radius,&height);  // Fixed: Added & operators
+    tsa=2*pi*radius*radius+2*pi*radius*height;  // Fixed: 'radus' to 'radius'
+    printf("tsa of cylinder is %f",tsa);  // Fixed: %d to %f for float
+    return 0;
+}
+
+===============================================================================
+FILE 8: cylinder_tsa_calculator.cpp
+===============================================================================
+
+#include<stdio.h>
+int main()
+{
+    int radius;
+    float tsa;
+    int height;
+    const float pi=3.1415;
+    printf("enter radius & height:");
+    scanf("%d,%d",&radius,&height);
+    tsa=2*pi*radius*radius+2*pi*radius*height;
+    printf("tsa of cylinder is %f",tsa);
+    return 0;
+}
+
+===============================================================================
+FILE 9: const_variable_error_demo.cpp
+===============================================================================
+
+#define PI 3.1415  // Fixed: Proper macro definition (removed = sign)
+int main()
+{
+    const int x=34;
+    const char gender='m';
+    const float average=89.98;
+    // The following lines maintain the original approach of trying to modify const variables
+    x = x+1;      // This line would cause compilation error - const cannot be modified
+    gender='f';   // This line would cause compilation error - const cannot be modified
+    average=average*1;  // This line would cause compilation error - const cannot be modified
+    return 0;
+}
+
+===============================================================================
+FILE 10: lsb_bit_check.cpp
+===============================================================================
+
+#include<stdio.h>
+int main()
+{
+    int x;
+    printf("enter the value:");
+    scanf("%d",&x);
+    if(x&1)
+        printf("lsb bit set");
+    else
+        printf("lsb bit not set");
+    return 0;
+}
+
+===============================================================================
+FILE 11: range_check_25_to_75.cpp
+===============================================================================
+
+#include<stdio.h>
+int main()
+{
+    int x;
+    printf("enter the value:");
+    scanf("%d",&x);
+    if((x>=25)&&(x<=75))
+        printf("criteria satisfied\n");
+    else
+        printf("criteria not satisfied\n");  // Fixed: Removed extra space
+    return 0;
+}
+
+===============================================================================
+FILE 12: max_of_three_nested_ternary.cpp
+===============================================================================
+
+#include<stdio.h>
+int main()
+{
+    int a,b,c,max;
+    scanf("%d %d %d",&a,&b,&c);
+    // Fixed: Corrected ternary syntax while preserving nested ternary approach
+    max = (a > b) ? ((a > c) ? a : c) : ((b > c) ? b : c);
+    printf("max=%d\n",max);
+    return 0;
+}
+
+===============================================================================
+FILE 13: odd_even_modulus.cpp
+===============================================================================
+
+#include<stdio.h>
+int main()
+{
+    int x;
+    scanf("%d",&x);
+    if(x%2==0)
+        printf("%d is even",x);
+    else
+        printf("%d is odd",x);  // Fixed: Added missing x in printf
+    return 0;
+}
+
+===============================================================================
+FILE 14: leap_year_check.cpp
+===============================================================================
+
+#include<stdio.h>
+int main()
+{
+    int x;
+    scanf("%d",&x);
+    if((x%400==0)||((x%4==0) && (x%100!=0)))  // Fixed: Added parentheses for proper operator precedence
+        printf("%d is leap year",x);
+    else
+        printf("%d is not a leap year",x);
+    return 0;
+}
+
+===============================================================================
+FILE 15: vowel_consonant_check.cpp
+===============================================================================
+
+#include<stdio.h>
+#include<ctype.h>
+int main()
+{
+    char ch;
+    scanf("%c",&ch);
+    ch = tolower(ch);  // Fixed: Assignment not comparison in if condition
+    if(ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u')
+        printf("%c is vowel",ch);
+    else
+        printf("%c is consonant",ch);
+    return 0;
+}
+
+===============================================================================
+FILE 16: uppercase_conversion.cpp
+===============================================================================
+
+#include<stdio.h>
+#include<ctype.h>
+int main()
+{
+    char ch;
+    scanf("%c",&ch);
+    // Fixed: Separated the conditions and assignments properly
+    if(isalpha(ch))
+    {
+        char lower = tolower(ch);
+        printf("%c in uppercase is %c", lower, lower-32);
+    }
+    else
+        printf("Not a valid Alphabet");
+    return 0;
+}
+
+===============================================================================
+FILE 17: increment_decrement_by_4.cpp
+===============================================================================
+
+//Write a program to obtain a number N and increment its value by 1 
+//if the number is divisible by 4 otherwise decrement its value by 1.
+#include<stdio.h>
+int main()
+{
+    int N;
+    scanf("%d",&N);
+    if(N%4==0){
+        N++;
+        printf("%d", N);  // Fixed: Just print the number as per original approach
+    } else{
+        N--;
+        printf("%d", N);  // Fixed: Just print the number as per original approach
+    }
+    return 0;
+}
+
+===============================================================================
+FILE 18: atm_withdrawal_balance.cpp
+===============================================================================
+
+//At an ATM, a customer can withdraw money only if they have sufficient balance.
+//Accept account balance and withdrawal amount.
+//a. If withdrawal amount <= balance, deduct and display new balance.
+//b. Else, display "Insufficient Balance."
+#include<stdio.h>
+int main()
+{
+    float withdraw,balance,newbalance;
+    scanf("%f %f",&withdraw,&balance);
+    newbalance = balance - withdraw;
+    if(withdraw <= balance){
+        printf("%.2f", newbalance);  // Fixed: Removed the text "newbalance" from printf
+    } else{
+        printf("Insufficient Balance");  // Fixed: Removed newbalance from printf
+    }
+    return 0;
+}
+
+===============================================================================
+FILE 19: atm_withdrawal_duplicate.cpp
+===============================================================================
+
+//Duplicate of ATM withdrawal program
+#include<stdio.h>
+int main()
+{
+    float withdraw,balance,newbalance;
+    scanf("%f %f",&withdraw,&balance);
+    newbalance = balance - withdraw;
+    if(withdraw <= balance){
+        printf("%.2f", newbalance);  // Fixed: Removed the text "newbalance" from printf
+    } else{
+        printf("Insufficient Balance");  // Fixed: Removed newbalance from printf
+    }
+    return 0;
+}
+
+===============================================================================
+FILE 20: swap_attempt_with_errors.cpp
+===============================================================================
+
+#include <stdio.h>
+
+int main() {
+    int a = 5, b = 10;
+    scanf("%d %d",&a,&b);
+    printf("before swapping %d %d\n",a,b);
+    // Preserving the original approach which had errors
+    a = a + b;  // Original approach: a = a + b
+    b = a - b;  // Original approach: b = a - b
+    a = a - b;  // Original approach: a = a - b (this actually works for swapping)
+    printf("after swapping %d %d\n", a, b);  // Fixed: Using a and b (not b,a)
+    return 0;
+}
+
+===============================================================================
+FILE 21: simple_swap_print.cpp
+===============================================================================
+
+#include <stdio.h>
+
+int main() {
+    int a = 5, b = 10;
+    scanf("%d %d",&a,&b);
+    printf("%d %d\n",b,a);  // Original approach: just print in reverse order
+    return 0;
+}
+
+===============================================================================
+FILE 22: even_numbers_while_loop.cpp
+===============================================================================
+
+#include<stdio.h>
+int main()
+{
+    int i, n;  // Fixed: Declared i properly
+    scanf("%d", &n);  // Fixed: Removed &i from scanf (only one input)
+    i = 1;  // Fixed: Initialize i
+    while(i <= n)
+    {
+        if(i % 2 == 0)
+            printf(" %d", i);
+        i++;
+    }
+    return 0;
+}
+
+===============================================================================
+FILE 23: pure_odd_misunderstood.cpp
+===============================================================================
+
+//Write a C program to find whether the given number is pure odd or not
+//(every digit in the given number is odd)
+#include<stdio.h>
+int main()
+{
+    int n;
+    scanf("%d", &n);
+    
+    // Original approach: just check if number is odd (misunderstood concept)
+    if(n % 2 != 0)
+        printf("pure odd");
+    else
+        printf("not pure odd");
+    
+    /* Alternative correct implementation (commented out to preserve original approach)
+    int temp = n;
+    int isPureOdd = 1;
+    while(temp > 0)
+    {
+        int digit = temp % 10;
+        if(digit % 2 == 0)
+        {
+            isPureOdd = 0;
+            break;
+        }
+        temp = temp / 10;
+    }
+    if(isPureOdd)
+        printf("%d is pure odd", n);
+    else
+        printf("%d is not pure odd", n);
+    */
+    return 0;
+}
+
+===============================================================================
+END OF DOCUMENT
+===============================================================================
